@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetFlix – Watch Movies & Series Online</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="logo" id="logoLink">NETFLIX</a>
+    <nav class="nav">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#" class="nav-link">Movies</a>
+      <a href="#" class="nav-link">TV Shows</a>
+      <a href="#" class="nav-link">New & Popular</a>
+      <a href="#" class="nav-link">My List</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" aria-label="Search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </button>
+      <div class="profile">
+        <div class="profile-avatar">U</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <h1 class="hero-title" id="heroTitle">Loading...</h1>
+        <p class="hero-description" id="heroDescription"></p>
+        <div class="hero-actions">
+          <button class="btn btn-play">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play
+          </button>
+          <button class="btn btn-info">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            More Info
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Trending Now</h2>
+      <div class="movie-row" id="row-trending">
+        <div class="row-scroll">
+          <div class="movie-cards" id="cards-trending"></div>
+        </div>
+        <button class="scroll-btn scroll-left" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn scroll-right" aria-label="Scroll right">›</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Action</h2>
+      <div class="movie-row" id="row-action">
+        <div class="row-scroll">
+          <div class="movie-cards" id="cards-action"></div>
+        </div>
+        <button class="scroll-btn scroll-left" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn scroll-right" aria-label="Scroll right">›</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Comedy</h2>
+      <div class="movie-row" id="row-comedy">
+        <div class="row-scroll">
+          <div class="movie-cards" id="cards-comedy"></div>
+        </div>
+        <button class="scroll-btn scroll-left" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn scroll-right" aria-label="Scroll right">›</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Sci-Fi & Fantasy</h2>
+      <div class="movie-row" id="row-scifi">
+        <div class="row-scroll">
+          <div class="movie-cards" id="cards-scifi"></div>
+        </div>
+        <button class="scroll-btn scroll-left" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn scroll-right" aria-label="Scroll right">›</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Thriller</h2>
+      <div class="movie-row" id="row-thriller">
+        <div class="row-scroll">
+          <div class="movie-cards" id="cards-thriller"></div>
+        </div>
+        <button class="scroll-btn scroll-left" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn scroll-right" aria-label="Scroll right">›</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="search" class="search-input" id="searchInput" placeholder="Search for movies or TV shows...">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="search-close" id="searchClose" aria-label="Close search">×</button>
+  </div>
+
+  <!-- Video Player Overlay -->
+  <div class="player-overlay" id="playerOverlay">
+    <div class="player-container">
+      <button class="player-close" id="playerClose" aria-label="Close">×</button>
+      <div class="player-video" id="playerVideo">
+        <div class="player-placeholder" id="playerPlaceholder">
+          <div class="player-poster" id="playerPoster"></div>
+          <div class="player-fallback">
+            <p class="player-title" id="playerTitle"></p>
+            <a class="btn btn-play" id="playerYoutubeLink" href="#" target="_blank" rel="noopener">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Watch Trailer on YouTube
+            </a>
+          </div>
+        </div>
+        <iframe id="playerIframe" class="player-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="movieModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-backdrop"></div>
+      <div class="modal-details">
+        <h2 class="modal-title"></h2>
+        <p class="modal-meta"></p>
+        <p class="modal-plot"></p>
+        <div class="modal-actions">
+          <button class="btn btn-play modal-play" id="modalPlayTrailer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play Trailer
+          </button>
+          <a class="btn btn-info modal-imdb" href="#" target="_blank" rel="noopener">
+            View on IMDb
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
